@@ -80,6 +80,15 @@ nav a:hover, nav a[aria-current="location"] { color: var(--blue); text-decoratio
 .impact-heading { margin-bottom: 10px; }
 .announcement { border-left: 2px solid var(--blue); padding: 5px 0 5px 23px; }
 .announcement p { color: var(--muted); margin-top: 9px; }
+/* Abstract call and book discussion, using the existing workshop palette. */
+.book-discussion { margin-top: 27px; padding-top: 23px; border-top: 1px solid var(--line); }
+.book-discussion h3 { margin-bottom: 10px; }
+.submission-deadline { margin-top: 21px; padding: 15px 0; border-block: 1px solid var(--line); }
+.submission-deadline span { display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
+.submission-deadline strong { display: block; margin-top: 3px; color: var(--navy); font: 400 clamp(21px, 2.5vw, 25px)/1.4 var(--serif); }
+.submission-actions { margin-top: 19px; }
+.submit-button[aria-disabled="true"] { background: var(--break); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.submission-note { font-size: 13px; }
 /* Information and schedule */
 .info-list { border-top: 1px solid var(--line); }
 .info-row { display: grid; grid-template-columns: 1fr minmax(0, 1.15fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
