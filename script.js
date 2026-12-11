@@ -1,4 +1,5 @@
-// All workshop content lives in index.html. This script only handles navigation.
+// All workshop content and the Google Form URL live in index.html.
+// This script handles navigation and enables the abstract submission link.
 'use strict';
 const root = document.documentElement;
 const menu = document.querySelector('.menu-toggle');
@@ -55,3 +56,22 @@ window.addEventListener('scroll', requestUpdate, {passive: true});
 window.addEventListener('resize', requestUpdate);
 window.addEventListener('load', requestUpdate);
 updateNavigation();
+
+// Enable the submission link only when a real HTTPS URL is configured in index.html.
+// The default (empty data-form-url) keeps the link unavailable without a broken redirect.
+const abstractSubmit = document.getElementById('abstract-submit');
+const submissionStatus = document.getElementById('submission-form-status');
+if (abstractSubmit) {
+  const formUrl = (abstractSubmit.dataset.formUrl || '').trim();
+  try {
+    const url = new URL(formUrl);
+    if (url.protocol === 'https:') {
+      abstractSubmit.href = url.href;
+      abstractSubmit.removeAttribute('aria-disabled');
+      abstractSubmit.removeAttribute('role');
+      if (submissionStatus) submissionStatus.hidden = true;
+    }
+  } catch {
+    // No valid URL has been supplied yet. Keep the button unavailable.
+  }
+}
